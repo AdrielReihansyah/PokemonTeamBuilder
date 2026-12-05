@@ -73,6 +73,19 @@ Penambahan anggota ke tim dijalankan dalam transaksi `BEGIN -> SELECT ... FOR UP
 
 ---
 
+## Kriteria Tugas yang Sudah Terpenuhi
+
+| Bagian | Kriteria | Status |
+|---|---|---|
+| **Bagian A: Server Component** | `app/pokedex/page.jsx` (`async/await` fetch PokeAPI, ekstrak ID via regex, grid kartu + badge warna tipe di `lib/typeColors.js`, hover effect & klik ke detail) | Terpenuhi |
+| **Bagian A: Detail & Error** | `app/pokedex/[id]/page.jsx` (`notFound()` saat ID invalid, 6 stat bar berwarna, abilities, tombol Tambah ke Tim), `loading.jsx` (shimmer skeleton), `error.jsx` (Coba Lagi), `not-found.jsx` | Terpenuhi |
+| **Bagian B: Route Handlers CRUD** | `GET` & `POST /api/team`, `PATCH` & `DELETE /api/team/[id]` (`await params`), validasi ketat (`400` / `404` JSON valid), unit test `node --test` | Terpenuhi |
+| **Bagian C: Client Component** | `app/team/page.jsx` (`"use client"`, `useEffect` fetch, kartu anggota + ubah role `PATCH` + hapus `DELETE` dengan konfirmasi, loading state, empty state, error toast dari API) | Terpenuhi |
+| **Bagian D: UI/UX** | Header sticky, hero section + CTA, badge tipe & role konsisten, layout responsif (`col-1/2/3/4`), bebas error console | Terpenuhi |
+| **Pengembangan Tambahan** | Autentikasi Trainer (`HttpOnly` HMAC-SHA256 + `scryptSync`), database PostgreSQL (Neon), multi-tim maks. 6 Pokémon + Rekomendasi Build, 75 Pokémon (15 per peran), UI 3D interaktif, Pop-up Profil, & Deploy Vercel | Terpenuhi |
+
+---
+
 ## Struktur Direktori
 
 ```text
