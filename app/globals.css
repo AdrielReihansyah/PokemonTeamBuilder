@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* Pokédex red: the single accent. Everything else stays in the stone ramp. */
+  --color-dex-50: #fef2f2;
+  --color-dex-100: #fee2e2;
+  --color-dex-500: #e3350d;
+  --color-dex-600: #c92a0a;
+  --color-dex-700: #a52208;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 1.4s var(--ease-out-soft) infinite;
+  --animate-rise-in: rise-in 360ms var(--ease-out-soft) both;
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drift-slow {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-2deg) scale(1);
+    }
+    50% {
+      transform: translate3d(26px, -20px, 0) rotate(3deg) scale(1.05);
+    }
+  }
+
+  @keyframes drift-alt {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(2deg) scale(1);
+    }
+    50% {
+      transform: translate3d(-24px, 18px, 0) rotate(-3deg) scale(1.06);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(224 242 254 / 0.9), transparent 70%),
+      radial-gradient(50rem 28rem at -10% 10%, rgb(254 226 226 / 0.6), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-dex-500;
+  }
+}
+
+@utility glass-panel {
+  @apply rounded-2xl border border-white/80 bg-white/70 shadow-[0_1px_2px_rgb(28_25_23/0.04),0_8px_24px_-12px_rgb(28_25_23/0.12)] backdrop-blur-md;
+}
+
+@utility skeleton {
+  @apply animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--color-stone-200)_0%,var(--color-stone-100)_50%,var(--color-stone-200)_100%)] bg-size-[200%_100%];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
