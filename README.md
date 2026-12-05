@@ -73,37 +73,6 @@ Penambahan anggota ke tim dijalankan dalam transaksi `BEGIN -> SELECT ... FOR UP
 
 ---
 
-## Menjalankan Secara Lokal
-
-1. **Clone & install dependensi:**
-   ```bash
-   git clone https://github.com/AdrielReihansyah/PokemonTeamBuilder.git
-   cd PokemonTeamBuilder
-   npm install
-   ```
-
-2. **Siapkan environment variable:**
-   Salin `.env.example` menjadi `.env.local`, lalu isi `DATABASE_URL` (PostgreSQL lokal atau Neon) dan `AUTH_SECRET`:
-   ```env
-   DATABASE_URL="postgresql://postgres:PASSWORD_ANDA@localhost:5432/pokemon_team_builder"
-   AUTH_SECRET="string-acak-minimal-32-karakter"
-   ```
-
-3. **Jalankan server development:**
-   ```bash
-   npm run dev
-   ```
-   Buka http://localhost:3000 di browser.
-
-4. **Perintah verifikasi:**
-   ```bash
-   npm run lint   # Pemeriksaan ESLint
-   npm test       # Unit test validasi, store, dan rekomendasi (node:test)
-   npm run build  # Build produksi Next.js
-   ```
-
----
-
 ## Struktur Direktori
 
 ```text
